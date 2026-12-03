@@ -1,0 +1,21 @@
+# ADNI data must not be shared publicly (ADNI Data Use Agreement).
+# Keep raw downloads, images and any subject-level derived files out of git.
+**/data/raw/
+**/data/derived/
+**/data/dicom/
+**/data/bids/
+**/data/hippunfold_input/
+# HippUnfold outputs: ignore everything except the README that explains the folder layout
+**/data/hippunfold/*
+!**/data/hippunfold/README.md
+*.nii
+*.nii.gz
+*.mgz
+*.dcm
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+**/data/synthseg/
+license.txt
+*.xlsx
+!results/tables/all_results.xlsx

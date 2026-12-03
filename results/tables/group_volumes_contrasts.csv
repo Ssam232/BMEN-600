@@ -1,0 +1,37 @@
+region,model,adjusted_for,comparison,difference_mm3,ci95_low,ci95_high,percent_of_reference_mean,t,df,p,q_fdr,significant_fdr
+Whole hippocampus,A,"age, sex and head size",MCI − CN,-122.026,-312.562,68.5105,-4.98359,-1.28106,60,0.205103,0.461135,False
+Whole hippocampus,A,"age, sex and head size",AD − CN,-243.143,-534.222,47.9349,-9.93008,-1.67089,60,0.0999525,0.449786,False
+Whole hippocampus,A,"age, sex and head size",AD − MCI,-121.117,-420.295,178.06,-5.18631,-0.80979,60,0.421261,0.583284,False
+Whole hippocampus,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI − CN,-137.735,-333.296,57.8257,-5.62516,-1.40983,58,0.163931,0.355162,False
+Whole hippocampus,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − CN,-285.499,-591.346,20.3474,-11.6599,-1.86855,58,0.0667391,0.300326,False
+Whole hippocampus,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − MCI,-147.764,-452.241,156.713,-6.32733,-0.971441,58,0.335363,0.431181,False
+Subiculum,A,"age, sex and head size",MCI − CN,-23.1586,-74.2543,27.9371,-3.23554,-0.906614,60,0.368238,0.552357,False
+Subiculum,A,"age, sex and head size",AD − CN,-45.3297,-123.387,32.7281,-6.33311,-1.16161,60,0.249993,0.461135,False
+Subiculum,A,"age, sex and head size",AD − MCI,-22.1711,-102.401,58.0587,-3.19085,-0.552772,60,0.582473,0.655282,False
+Subiculum,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI − CN,-27.3807,-79.9988,25.2373,-3.82543,-1.04163,58,0.301906,0.431181,False
+Subiculum,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − CN,-56.2687,-138.56,26.0231,-7.86143,-1.36871,58,0.176367,0.355162,False
+Subiculum,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − MCI,-28.8879,-110.811,53.0355,-4.15753,-0.705848,58,0.483108,0.543497,False
+CA1,A,"age, sex and head size",MCI − CN,-43.3898,-123.306,36.5266,-4.70583,-1.08604,60,0.281805,0.461135,False
+CA1,A,"age, sex and head size",AD − CN,-40.4228,-162.509,81.6637,-4.38405,-0.662298,60,0.510316,0.655282,False
+CA1,A,"age, sex and head size",AD − MCI,2.96698,-122.517,128.451,0.337825,0.0472958,60,0.962435,0.962435,False
+CA1,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI − CN,-54.9116,-135.448,25.6247,-5.95542,-1.36482,58,0.177581,0.355162,False
+CA1,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − CN,-70.1029,-196.057,55.8514,-7.603,-1.1141,58,0.26983,0.431181,False
+CA1,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − MCI,-15.1913,-140.582,110.199,-1.72971,-0.242513,58,0.809238,0.809238,False
+CA2,A,"age, sex and head size",MCI − CN,-14.232,-25.3846,-3.07942,-16.3262,-2.55261,60,0.0132543,0.079526,False
+CA2,A,"age, sex and head size",AD − CN,-3.66371,-20.7013,13.3739,-4.20282,-0.430138,60,0.668636,0.707968,False
+CA2,A,"age, sex and head size",AD − MCI,10.5683,-6.94334,28.08,14.4831,1.20718,60,0.232099,0.461135,False
+CA2,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI − CN,-15.7657,-27.212,-4.3194,-18.0856,-2.75709,58,0.00778452,0.0700607,False
+CA2,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − CN,-6.90316,-24.8045,10.9982,-7.91895,-0.771907,58,0.443303,0.531964,False
+CA2,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − MCI,8.86252,-8.9587,26.6837,12.1455,0.995457,58,0.323649,0.431181,False
+CA3,A,"age, sex and head size",MCI − CN,-14.2525,-35.1857,6.68078,-10.5777,-1.36191,60,0.178318,0.461135,False
+CA3,A,"age, sex and head size",AD − CN,-23.601,-55.5802,8.37827,-17.5158,-1.47624,60,0.145109,0.461135,False
+CA3,A,"age, sex and head size",AD − MCI,-9.34851,-42.2176,23.5205,-7.68096,-0.568918,60,0.571535,0.655282,False
+CA3,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI − CN,-14.8795,-36.6134,6.85441,-11.043,-1.37042,58,0.175837,0.355162,False
+CA3,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − CN,-25.3898,-59.3805,8.60081,-18.8434,-1.49521,58,0.14028,0.355162,False
+CA3,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − MCI,-10.5103,-44.3488,23.3281,-8.63554,-0.621739,58,0.53655,0.568111,False
+CA4 + DG,A,"age, sex and head size",MCI − CN,-26.9931,-75.9991,22.0129,-4.5841,-1.10179,60,0.274954,0.461135,False
+CA4 + DG,A,"age, sex and head size",AD − CN,-130.126,-204.992,-55.2609,-22.0987,-3.47679,60,0.000949951,0.0170991,True
+CA4 + DG,A,"age, sex and head size",AD − MCI,-103.133,-180.082,-26.1846,-18.1715,-2.68097,60,0.00946522,0.079526,False
+CA4 + DG,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI − CN,-24.7977,-75.5108,25.9155,-4.21127,-0.978798,58,0.331745,0.431181,False
+CA4 + DG,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − CN,-126.835,-206.147,-47.5219,-21.5397,-3.20109,58,0.0022224,0.0400032,True
+CA4 + DG,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD − MCI,-102.037,-180.994,-23.0793,-17.9784,-2.58682,58,0.0122171,0.0733024,False

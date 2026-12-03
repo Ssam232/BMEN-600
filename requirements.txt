@@ -1,0 +1,11 @@
+# Python 3.10+  (versions used for the committed run)
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+statsmodels>=0.14
+matplotlib>=3.8
+openpyxl>=3.1          # reads ADNI_Participants.xlsx / writes all_results.xlsx
+nibabel>=5.0           # steps 2 and 5: HippUnfold label maps
+dicom2nifti            # step 2: DICOM -> NIfTI
+jupyter                # notebooks
+# HippUnfold runs separately in Docker (image khanlab/hippunfold); see docs/HIPPUNFOLD_GPU_SETUP.md
