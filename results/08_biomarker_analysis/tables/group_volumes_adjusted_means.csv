@@ -1,0 +1,37 @@
+region,model,adjusted_for,group,n,adjusted_mean,ci95_low,ci95_high,group_F,group_F_df,group_F_p,group_F_q_fdr
+Whole hippocampus,A,"age, sex and head size",CN,34,2439.19,2316.36,2562.01,1.74947,"2, 60",0.182618,0.32388
+Whole hippocampus,A,"age, sex and head size",MCI,24,2317.16,2171.67,2462.65,1.74947,"2, 60",0.182618,0.32388
+Whole hippocampus,A,"age, sex and head size",AD,8,2196.04,1935.64,2456.45,1.74947,"2, 60",0.182618,0.32388
+Whole hippocampus,B,"age, sex, head size, CSF Aβ42 and p-tau181",CN,34,2450.03,2324.1,2575.96,2.10342,"2, 58",0.131252,0.262504
+Whole hippocampus,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI,24,2312.3,2165.49,2459.1,2.10342,"2, 58",0.131252,0.262504
+Whole hippocampus,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD,8,2164.53,1895.25,2433.82,2.10342,"2, 58",0.131252,0.262504
+Subiculum,A,"age, sex and head size",CN,34,713.255,680.317,746.192,0.855441,"2, 60",0.430214,0.516257
+Subiculum,A,"age, sex and head size",MCI,24,690.096,651.081,729.111,0.855441,"2, 60",0.430214,0.516257
+Subiculum,A,"age, sex and head size",AD,8,667.925,598.093,737.757,0.855441,"2, 60",0.430214,0.516257
+Subiculum,B,"age, sex, head size, CSF Aβ42 and p-tau181",CN,34,716.116,682.233,749.999,1.13451,"2, 58",0.328612,0.328612
+Subiculum,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI,24,688.735,649.235,728.235,1.13451,"2, 58",0.328612,0.328612
+Subiculum,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD,8,659.847,587.393,732.301,1.13451,"2, 58",0.328612,0.328612
+CA1,A,"age, sex and head size",CN,34,917.58,866.064,969.097,0.657772,"2, 60",0.521699,0.521699
+CA1,A,"age, sex and head size",MCI,24,874.191,813.169,935.212,0.657772,"2, 60",0.521699,0.521699
+CA1,A,"age, sex and head size",AD,8,877.158,767.937,986.378,0.657772,"2, 60",0.521699,0.521699
+CA1,B,"age, sex, head size, CSF Aβ42 and p-tau181",CN,34,925.368,873.507,977.229,1.18131,"2, 58",0.314151,0.328612
+CA1,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI,24,870.456,809.998,930.914,1.18131,"2, 58",0.314151,0.328612
+CA1,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD,8,855.265,744.368,966.161,1.18131,"2, 58",0.314151,0.328612
+CA2,A,"age, sex and head size",CN,34,86.2739,79.0846,93.4632,3.30535,"2, 60",0.0434727,0.130418
+CA2,A,"age, sex and head size",MCI,24,72.0419,63.5262,80.5576,3.30535,"2, 60",0.0434727,0.130418
+CA2,A,"age, sex and head size",AD,8,82.6102,67.3681,97.8523,3.30535,"2, 60",0.0434727,0.130418
+CA2,B,"age, sex, head size, CSF Aβ42 and p-tau181",CN,34,87.2243,79.8535,94.5951,3.81006,"2, 58",0.0278829,0.0836486
+CA2,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI,24,71.4586,62.866,80.0512,3.81006,"2, 58",0.0278829,0.0836486
+CA2,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD,8,80.3211,64.5599,96.0824,3.81006,"2, 58",0.0278829,0.0836486
+CA3,A,"age, sex and head size",CN,34,133.4,119.905,146.894,1.57268,"2, 60",0.21592,0.32388
+CA3,A,"age, sex and head size",MCI,24,119.147,103.163,135.131,1.57268,"2, 60",0.21592,0.32388
+CA3,A,"age, sex and head size",AD,8,109.799,81.1894,138.408,1.57268,"2, 60",0.21592,0.32388
+CA3,B,"age, sex, head size, CSF Aβ42 and p-tau181",CN,34,133.844,119.849,147.84,1.55321,"2, 58",0.220238,0.328612
+CA3,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI,24,118.965,102.649,135.28,1.55321,"2, 58",0.220238,0.328612
+CA3,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD,8,108.455,78.5275,138.382,1.55321,"2, 58",0.220238,0.328612
+CA4 + DG,A,"age, sex and head size",CN,34,588.678,557.088,620.269,6.05107,"2, 60",0.00403732,0.0242239
+CA4 + DG,A,"age, sex and head size",MCI,24,561.685,524.266,599.104,6.05107,"2, 60",0.00403732,0.0242239
+CA4 + DG,A,"age, sex and head size",AD,8,458.552,391.576,525.528,6.05107,"2, 60",0.00403732,0.0242239
+CA4 + DG,B,"age, sex, head size, CSF Aβ42 and p-tau181",CN,34,587.481,554.824,620.138,5.126,"2, 58",0.00891387,0.0534832
+CA4 + DG,B,"age, sex, head size, CSF Aβ42 and p-tau181",MCI,24,562.683,524.613,600.753,5.126,"2, 58",0.00891387,0.0534832
+CA4 + DG,B,"age, sex, head size, CSF Aβ42 and p-tau181",AD,8,460.647,390.816,530.477,5.126,"2, 58",0.00891387,0.0534832

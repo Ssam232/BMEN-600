@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HippUnfold GPU Setup</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#5b5a56; --card:#f1efe9; --code:#1e1f22; --codefg:#e8e6e1; --accent:#2f6fd0; --warn:#fff4d6; --warnb:#e0b440; --line:#dddad2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16171a; --fg:#e9e7e2; --muted:#a9a7a1; --card:#202226; --code:#0e0f11; --codefg:#e8e6e1; --accent:#7aa7ff; --warn:#3a3018; --warnb:#b8922f; --line:#33353a; } }
+:root[data-theme="dark"] { --bg:#16171a; --fg:#e9e7e2; --muted:#a9a7a1; --card:#202226; --code:#0e0f11; --codefg:#e8e6e1; --accent:#7aa7ff; --warn:#3a3018; --warnb:#b8922f; --line:#33353a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width:900px; margin:0 auto; padding:32px 16px 80px; }
+h1 { font-size:1.9rem; line-height:1.25; margin:0 0 12px; }
+h2 { font-size:1.3rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+p, li, blockquote, td { max-width:75ch; overflow-wrap:anywhere; }
+a { color:var(--accent); }
+code { font-family:Consolas, "Cascadia Mono", monospace; font-size:.92em; background:var(--card); padding:1px 5px; border-radius:4px; }
+.code { position:relative; margin:12px 0 16px; }
+.code pre { background:var(--code); color:var(--codefg); padding:16px 16px 16px 16px; padding-top:40px; border-radius:8px; overflow-x:auto; margin:0; }
+.code pre code { background:none; padding:0; color:inherit; font-size:.88rem; white-space:pre; }
+.copy { position:absolute; top:8px; right:8px; font:600 .85rem "Segoe UI", system-ui, sans-serif; padding:5px 14px; border-radius:6px; border:1px solid #4a4c52; background:#2c2e33; color:#f2f0eb; cursor:pointer; }
+.copy:hover { background:#3a3d44; }
+.copy.done { background:#1f7a46; border-color:#1f7a46; }
+blockquote { margin:16px 0; padding:10px 16px; background:var(--warn); border-left:4px solid var(--warnb); border-radius:6px; }
+blockquote p { margin:6px 0; }
+table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.95rem; display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+th { background:var(--card); }
+hr { display:none; }
+</style></head>
+<body><main>
+<h1>Run HippUnfold on your GPU (Windows + Docker Desktop)</h1>
+<p>HippUnfold runs on the CPU by default. Its slowest step (the nnU-Net segmentation, <code>run_inference_nnunet</code>) can run on an
+NVIDIA graphics card instead, which makes each participant noticeably faster. This guide also gives Docker more memory
+and CPU so runs don't stall, while leaving enough for you to keep using the PC (e.g. QC in ITK-SNAP).</p>
+<p><strong>You need:</strong> Windows 10/11, an NVIDIA graphics card, Docker Desktop installed.
+<strong>Time:</strong> about 10 minutes.
+<strong>How to use this guide:</strong> open <strong>PowerShell</strong> (Start menu → type <code>PowerShell</code> → Enter). For each step, click the copy
+button on the grey box, paste into PowerShell (right-click or Ctrl+V), press Enter, and compare with "You should see".</p>
+<blockquote>
+<p>⚠️ Steps 3–5 restart Docker. <strong>Any HippUnfold run in progress will stop.</strong> Do this between runs. A stopped run can be
+resumed later (see step 8, <code>--rerun-incomplete</code>).</p>
+</blockquote>
+<hr />
+<h2>Step 1 – Check the NVIDIA driver</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">nvidia-smi
+</code></pre></div>
+<p><strong>You should see:</strong> a table with your graphics card's name (e.g. <code>NVIDIA GeForce RTX 4070 SUPER</code>) and a <code>CUDA Version</code>.
+<strong>If you see</strong> "nvidia-smi is not recognized": install the latest driver from the NVIDIA App / GeForce Experience
+(or nvidia.com/drivers), restart, and try again.</p>
+<hr />
+<h2>Step 2 – Update WSL (the Linux layer Docker runs on)</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">wsl --update
+</code></pre></div>
+<p><strong>You should see:</strong> "The most recent version of Windows Subsystem for Linux is already installed" or an update finishing.</p>
+<hr />
+<h2>Step 3 – Give Docker more memory and CPU (automatic for your PC)</h2>
+<p>Copy the <strong>whole</strong> box at once. It looks at how much RAM and how many CPU threads your PC has, gives Docker most of it,
+and keeps some back for Windows (about 30% of RAM, at least 6 GB, plus 2 CPU threads). Any existing settings file is
+backed up first.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">$path    = &quot;$env:USERPROFILE\.wslconfig&quot;
+$ramGB   = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+$threads = (Get-CimInstance Win32_Processor | Measure-Object -Property NumberOfLogicalProcessors -Sum).Sum
+$keepGB  = [math]::Max(6, [math]::Round($ramGB * 0.3))
+$wslGB   = [math]::Max(4, $ramGB - $keepGB)
+$wslCPU  = [math]::Max(2, $threads - 2)
+if (Test-Path $path) { Copy-Item $path &quot;$path.bak&quot; -Force; &quot;Old settings backed up to $path.bak&quot; }
+$cfg = @&quot;
+[wsl2]
+# Docker gets most of the PC; the rest is kept for Windows and light use (QC, browser)
+memory=${wslGB}GB
+processors=$wslCPU
+swap=8GB
+
+[experimental]
+# give unused memory back to Windows when nothing is running
+autoMemoryReclaim=gradual
+&quot;@
+Set-Content -Path $path -Value $cfg -Encoding ascii
+&quot;PC has $ramGB GB RAM and $threads CPU threads -&gt; Docker gets $wslGB GB and $wslCPU threads&quot;
+Get-Content $path
+</code></pre></div>
+<p><strong>You should see:</strong> a line like <code>PC has 31 GB RAM and 16 CPU threads -&gt; Docker gets 22 GB and 14 threads</code>, then the
+settings file printed out.</p>
+<p><em>If the PC still feels sluggish during runs later, open <code>C:\Users\&lt;you&gt;\.wslconfig</code> in Notepad, lower <code>memory=</code>
+by 2 GB, save, and redo step 5.</em></p>
+<hr />
+<h2>Step 4 – Check Docker Desktop is using WSL 2</h2>
+<p>Open <strong>Docker Desktop → Settings (gear icon) → General</strong>. Find <strong>"Choose Virtual Machine Manager (VMM)"</strong> (older versions:
+a checkbox "Use the WSL 2 based engine") and make sure it is set to <strong>WSL 2</strong>. Click <strong>Apply &amp; restart</strong> if you changed it.</p>
+<hr />
+<h2>Step 5 – Restart Docker so the new settings take effect</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">wsl --shutdown
+</code></pre></div>
+<p>Then <strong>quit Docker Desktop</strong> (right-click its whale icon in the taskbar tray → Quit) and <strong>open it again</strong>. Wait until it
+says <em>Engine running</em>. Then check the new memory:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">docker run --rm alpine free -g
+</code></pre></div>
+<p><strong>You should see:</strong> a <code>Mem:</code> line whose first number (total) matches the GB from step 3 (give or take 1).</p>
+<hr />
+<h2>Step 6 – Check Docker can use the graphics card</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">docker run --rm -it --gpus=all nvcr.io/nvidia/k8s/cuda-sample:nbody nbody -gpu -benchmark
+</code></pre></div>
+<p><strong>You should see</strong> (after a download the first time): your card's name, e.g.
+<code>&gt; Compute 8.9 CUDA device: [NVIDIA GeForce RTX 4070 SUPER]</code>, and a <code>GFLOP/s</code> number at the end.
+Lines like <code>MapSMtoCores ... is undefined</code> or <code>"Ampere"</code> are harmless – ignore them.
+<strong>If you see</strong> <code>could not select device driver "" with capabilities: [[gpu]]</code>: redo steps 2, 4 and 5, restart the PC,
+and try again.</p>
+<hr />
+<h2>Step 7 – Check HippUnfold itself can use the graphics card</h2>
+<p>HippUnfold keeps the segmentation software in its own environment inside the image, so this command finds it and tests
+it. Copy it exactly (the doubled <code>''</code> quotes are intentional):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">docker run --rm --gpus all --entrypoint sh khanlab/hippunfold:latest -c 'for d in $(find / -path /proc -prune -o -type d -name torch -path \*site-packages/torch -print 2&gt;/dev/null); do P=${d%/lib/python*}/bin/python; [ -x $P ] || continue; echo $P; $P -c ''import torch;ok=torch.cuda.is_available();print(torch.__version__, ok, torch.ones(10,device=torch.device(0)).sum().item() if ok else 0)''; done'
+</code></pre></div>
+<p><strong>You should see</strong> (takes up to a minute) a few pairs of lines. <strong>At least one</strong> pair should end in <code>True 10.0</code>, e.g.:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>/src/conda-envs/db80c6713810260c328cbbb8ae70176f_/bin/python
+1.10.0 True 10.0
+</code></pre></div>
+<p>That is the environment HippUnfold uses for the segmentation step – your GPU works with it. Other pairs ending in
+<code>False 0</code> (CPU-only versions used by other steps) are normal.
+<strong>If no line ends in <code>True 10.0</code>:</strong> the GPU can't be used with this HippUnfold image – keep running on the CPU
+(leave out the GPU flags in step 8).</p>
+<hr />
+<h2>Step 8 – Run HippUnfold with the GPU</h2>
+<p>Add <strong>two things</strong> to your usual command:
+- <code>--gpus all</code> right after <code>docker run</code> (lets the container see the graphics card)
+- <code>--use-gpu</code> with the HippUnfold options (tells HippUnfold to use it)</p>
+<p>Also recommended: <code>--rerun-incomplete</code> (safely resumes a run that was stopped) and <code>--cores 8</code> (with a GPU, 8 is a good
+balance between speed and keeping the PC usable).</p>
+<p><strong>Template</strong> – change only the parts in CAPITALS:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">docker run -it --rm --gpus all --shm-size=8g -v &quot;C:\Users\YOURNAME\Desktop:/data&quot; khanlab/hippunfold:latest hippunfold /data/hippunfold/input/GROUP/BATCH /data/hippunfold/output/GROUP/BATCH participant --modality T1w --force_nnunet_model synthseg_v0.1 --use-gpu --rerun-incomplete --cores 8
+</code></pre></div>
+<p><strong>Example</strong> (CN batch 6 then MCI batch 9, one after the other – paste both lines together):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">docker run -it --rm --gpus all --shm-size=8g -v &quot;C:\Users\andul\Desktop:/data&quot; khanlab/hippunfold:latest hippunfold /data/hippunfold/input/CN/6 /data/hippunfold/output/CN/6 participant --modality T1w --force_nnunet_model synthseg_v0.1 --use-gpu --rerun-incomplete --cores 8 ;
+docker run -it --rm --gpus all --shm-size=8g -v &quot;C:\Users\andul\Desktop:/data&quot; khanlab/hippunfold:latest hippunfold /data/hippunfold/input/MCI/9 /data/hippunfold/output/MCI/9 participant --modality T1w --force_nnunet_model synthseg_v0.1 --use-gpu --rerun-incomplete --cores 8 ;
+</code></pre></div>
+<blockquote>
+<p>⚠️ There must be a <strong>space</strong> between the input path and the output path. <code>.../input/CN/6/data/hippunfold/output/CN/6</code>
+(no space) is a typo that breaks the run.</p>
+</blockquote>
+<p><em>Using the team's script instead? <code>python code/03_run_hippunfold.py --gpu</code> adds all of these flags for you.</em></p>
+<hr />
+<h2>Step 9 – Confirm the GPU is actually being used</h2>
+<p>While it runs, look for the <code>run_inference_nnunet</code> step in the scrolling text. Its <code>resources:</code> line should say
+<strong><code>gpus=1</code></strong> (it said <code>gpus=0</code> before). You can also open <strong>Task Manager → Performance → GPU</strong>, click a graph title
+and choose <strong>Cuda</strong> (or <strong>Compute</strong>): it should spike during that step.</p>
+<hr />
+<h2>Quick fixes</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nvidia-smi</code> not recognized</td>
+<td>Install/update the NVIDIA driver, restart (step 1)</td>
+</tr>
+<tr>
+<td><code>could not select device driver "" with capabilities: [[gpu]]</code></td>
+<td>Steps 2, 4, 5, then restart the PC</td>
+</tr>
+<tr>
+<td>Step 7 shows lines ending <code>not found</code></td>
+<td>Harmless (package folders, not environments) – look for the <code>True 10.0</code> line</td>
+</tr>
+<tr>
+<td>Run still shows <code>gpus=0</code></td>
+<td>You missed <code>--use-gpu</code> (HippUnfold option) or <code>--gpus all</code> (after <code>docker run</code>)</td>
+</tr>
+<tr>
+<td>HippUnfold errors right away about paths</td>
+<td>Check the space between input and output paths, and that the input folder exists</td>
+</tr>
+<tr>
+<td>PC laggy while running</td>
+<td>Lower <code>--cores</code> (e.g. 6), pause Wallpaper Engine/Lively/games, or lower <code>memory=</code> (step 3 note)</td>
+</tr>
+<tr>
+<td>"Killed" / out of memory</td>
+<td>Lower <code>--cores</code>; each parallel job needs its own memory</td>
+</tr>
+<tr>
+<td>Undo the memory settings</td>
+<td>Delete <code>C:\Users\&lt;you&gt;\.wslconfig</code> (or rename <code>.wslconfig.bak</code> back), then step 5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Never</strong> run step 5 (<code>wsl --shutdown</code>) or restart Docker while a HippUnfold run is going unless you mean to stop it.</p>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = btn.parentElement.querySelector('code').innerText.replace(/\n$/, '');
+    function ok() { btn.textContent = 'Copied!'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = 'Select & Ctrl+C'; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body></html>

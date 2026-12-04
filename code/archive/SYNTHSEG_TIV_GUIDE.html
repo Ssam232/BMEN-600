@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SynthSeg Head Size</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#5b5a56; --card:#f1efe9; --code:#1e1f22; --codefg:#e8e6e1; --accent:#2f6fd0; --warn:#fff4d6; --warnb:#e0b440; --line:#dddad2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16171a; --fg:#e9e7e2; --muted:#a9a7a1; --card:#202226; --code:#0e0f11; --codefg:#e8e6e1; --accent:#7aa7ff; --warn:#3a3018; --warnb:#b8922f; --line:#33353a; } }
+:root[data-theme="dark"] { --bg:#16171a; --fg:#e9e7e2; --muted:#a9a7a1; --card:#202226; --code:#0e0f11; --codefg:#e8e6e1; --accent:#7aa7ff; --warn:#3a3018; --warnb:#b8922f; --line:#33353a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width:900px; margin:0 auto; padding:32px 16px 80px; }
+h1 { font-size:1.9rem; line-height:1.25; margin:0 0 12px; }
+h2 { font-size:1.3rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+p, li, blockquote, td { max-width:75ch; overflow-wrap:anywhere; }
+a { color:var(--accent); }
+code { font-family:Consolas, "Cascadia Mono", monospace; font-size:.92em; background:var(--card); padding:1px 5px; border-radius:4px; }
+.code { position:relative; margin:12px 0 16px; }
+.code pre { background:var(--code); color:var(--codefg); padding:16px 16px 16px 16px; padding-top:40px; border-radius:8px; overflow-x:auto; margin:0; }
+.code pre code { background:none; padding:0; color:inherit; font-size:.88rem; white-space:pre; }
+.copy { position:absolute; top:8px; right:8px; font:600 .85rem "Segoe UI", system-ui, sans-serif; padding:5px 14px; border-radius:6px; border:1px solid #4a4c52; background:#2c2e33; color:#f2f0eb; cursor:pointer; }
+.copy:hover { background:#3a3d44; }
+.copy.done { background:#1f7a46; border-color:#1f7a46; }
+blockquote { margin:16px 0; padding:10px 16px; background:var(--warn); border-left:4px solid var(--warnb); border-radius:6px; }
+blockquote p { margin:6px 0; }
+table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.95rem; display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+th { background:var(--card); }
+hr { display:none; }
+</style></head>
+<body><main>
+<h1>Head size (total intracranial volume) with SynthSeg</h1>
+<p>Our analysis adjusts for head size, but HippUnfold only measures the hippocampus. SynthSeg (part of FreeSurfer)
+segments the whole brain from the <strong>same T1 scans</strong> and reports a <em>total intracranial</em> volume for each one.
+<code>run_synthseg.py</code> finds every scan in your HippUnfold <code>input</code> folder, runs SynthSeg in Docker and writes
+<code>etiv.csv</code>, which step 6 (<code>06_collect_volumes.py</code>) reads automatically.</p>
+<p><strong>You need:</strong> Docker Desktop (already set up for HippUnfold), Python with pandas + openpyxl (already used for the CSF script).
+<strong>Time:</strong> 10 minutes of setup, then about 2–3 minutes per scan (roughly 4–5 hours for 112) running on its own.
+<strong>How to use this guide:</strong> open <strong>PowerShell</strong>, click the copy button on each grey box, paste (right-click or Ctrl+V), press Enter.</p>
+<blockquote><p>⚠️ <strong>Don't run this while HippUnfold is running.</strong> Both need most of the CPU and memory, and either could crash.
+Start it when HippUnfold is finished, e.g. overnight.</p></blockquote>
+
+<h2>Step 1 – Get the free FreeSurfer licence</h2>
+<p>Register at <a href="https://surfer.nmr.mgh.harvard.edu/registration.html">surfer.nmr.mgh.harvard.edu/registration.html</a>
+(name, email, institution). A file called <code>license.txt</code> arrives by email within minutes.
+Save it in your HippUnfold folder: <code>C:\Users\andul\Desktop\hippunfold\license.txt</code>.</p>
+
+<h2>Step 2 – Download FreeSurfer (once)</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">docker pull freesurfer/freesurfer:7.4.1
+</code></pre></div>
+<p><strong>You should see:</strong> several download bars, then <code>Status: Downloaded newer image for freesurfer/freesurfer:7.4.1</code>.
+It is a large download (several GB), so give it a while.</p>
+
+<h2>Step 3 – Put the script next to your input folder</h2>
+<p>Copy <code>run_synthseg.py</code> into <code>C:\Users\andul\Desktop\hippunfold</code>, so that folder contains <code>input</code> (with AD, CN, MCI inside),
+<code>license.txt</code> and <code>run_synthseg.py</code>. Also copy <code>ADNI_Participants.xlsx</code> there: the script then labels
+each row with the ADNI ID and group, and lists anyone with no scan.</p>
+
+<h2>Step 4 – Test run (changes nothing)</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">cd &quot;C:\Users\andul\Desktop\hippunfold&quot;
+python run_synthseg.py --dry-run
+</code></pre></div>
+<p><strong>You should see:</strong> <code>112 T1 scans found</code>, <code>112 of 112 participants have a T1 scan</code>,
+and the <code>docker run ... mri_synthseg ...</code> command it will use.
+<strong>If it lists</strong> <code>NO SCAN FOUND</code> or <code>appears twice</code>: note the IDs and check those folders before the real run.</p>
+
+<h2>Step 5 – Run it</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">cd &quot;C:\Users\andul\Desktop\hippunfold&quot;
+python run_synthseg.py
+</code></pre></div>
+<p><strong>No typing option:</strong> put <code>RUN_SYNTHSEG.bat</code> in the same folder and double-click it. It downloads the image if needed, runs the script with 12 threads, and keeps a log in <code>synthseg\console.log</code>.</p>
+<p>It copies the scans into <code>C:\Users\andul\Desktop\hippunfold\synthseg\input</code>, then segments them one by one (the text scrolls as it goes).
+<strong>Safe to stop</strong> (Ctrl+C or closing the window) and run the same command again: it continues with the scans not done yet.
+At the end it prints the number of participants with a value, the range, and any IDs to check.</p>
+<p><strong>You should see at the end:</strong> <code>Total intracranial volume (SynthSeg) for 112 of 112 participants</code>,
+a median around 1,400–1,600 cm³, and <code>Saved ...\synthseg\etiv.csv</code>.</p>
+
+<h2>Step 6 – Quick visual check (2–3 scans + any flagged)</h2>
+<p>In <strong>ITK-SNAP</strong>: <em>File → Open Main Image</em> → <code>synthseg\resampled\sub-001_T1w_resampled.nii.gz</code>, then
+<em>Segmentation → Open Segmentation</em> → <code>synthseg\output\sub-001_T1w_synthseg.nii.gz</code>.
+Scroll through a few slices in each direction. Check that the coloured labels cover the whole brain and the fluid
+around it up to the inside of the skull, with no big missing chunks and nothing outside the skull. Do the same for any ID the
+script lists under <code>CHECK VISUALLY</code>.</p>
+
+<h2>Step 7 – Hand it to step 3</h2>
+<p>Copy <code>synthseg\etiv.csv</code> into the project's <code>data\raw\</code> folder (same place as the CSF file), then run step 3 as usual.
+It should print <code>eTIV from etiv.csv: missing for 0 participants</code>.</p>
+<p><em>Working inside the project instead?</em> This does steps 3–7 in one go and writes <code>data\raw\etiv.csv</code> directly
+(licence in <code>data\synthseg\license.txt</code>, or add <code>--license</code> with its path):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-powershell">python code/run_synthseg.py --input &quot;C:\Users\andul\Desktop\hippunfold\input&quot;
+</code></pre></div>
+
+<h2>What to write in the Methods</h2>
+<p>"Total intracranial volume (TIV) was estimated from the same T1-weighted scans with SynthSeg 2.0 (robust mode) in FreeSurfer 7.4.1
+and used as a covariate in all volume analyses." Call it <strong>TIV (SynthSeg)</strong>, not "FreeSurfer eTIV": FreeSurfer's classic eTIV is an
+atlas-scaling estimate, while SynthSeg measures it from the segmentation. Both serve the same purpose as a head-size covariate.
+Cite: Billot B. et al., "Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI datasets," <em>PNAS</em>, 2023.</p>
+
+<h2>Quick fixes</h2>
+<table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>FreeSurfer licence not found</code></td><td>Put <code>license.txt</code> next to the script (step 1), or add <code>--license "C:\path\to\license.txt"</code></td></tr>
+<tr><td><code>'docker' was not found</code></td><td>Open Docker Desktop and wait for <em>Engine running</em></td></tr>
+<tr><td><code>Input folder not found</code></td><td>The script must sit next to the <code>input</code> folder, or add <code>--input "C:\path\to\input"</code></td></tr>
+<tr><td>"Killed" / out of memory, or PC very slow</td><td>Run with fewer threads: <code>python run_synthseg.py --threads 4</code></td></tr>
+<tr><td>A participant shows <code>MISSING</code></td><td>Its scan wasn't found or SynthSeg failed on it: check the scan, then rerun (only missing ones are redone)</td></tr>
+<tr><td>Want to redo everything</td><td><code>python run_synthseg.py --force</code></td></tr>
+<tr><td>Faster on the GPU?</td><td><code>--gpu</code> exists but is untested in this image; the CPU run is the reliable choice</td></tr>
+</tbody></table>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = btn.parentElement.querySelector('code').innerText.replace(/\n$/, '');
+    function ok() { btn.textContent = 'Copied!'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = 'Select & Ctrl+C'; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body></html>
