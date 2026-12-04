@@ -10,7 +10,7 @@ Miaesha Khairul, Adithi Madireddy, Samad Ahmed, Moustafa Abbadi · Department of
 | Folder | Contents |
 |---|---|
 | [**Final Project**](Final%20Project) | **The graded final submission.** All code, results, figures and documentation for the final paper. Its [README](Final%20Project/README.md) has the research question, dataset, data access, file map, step-by-step run instructions, software setup, expected outputs and the submitted commit. |
-| [Midterm Project](Midterm%20Project) | The midterm submission (October 2026), unchanged. |
+| [Midterm Project](Midterm%20Project) | The midterm submission (October 2026) |
 
 ## Run the final analysis
 
