@@ -79,7 +79,6 @@ Final Project/
 │   ├── 07_head_size_from_hippunfold.py
 │   ├── 08_biomarker_subfield_analysis.py    primary analysis
 │   ├── 09_group_volume_comparison.py
-│   └── archive/                 earlier code kept for the record, not used for the paper
 ├── results/                     group-level results only, one folder per step that writes them
 │   ├── 01_cohort/               starting sample of 112
 │   ├── 06_volumes/              created by step 6 (merge report, demographics)
@@ -91,6 +90,7 @@ Final Project/
 ├── docs/
 │   ├── Documentation.md         full statistical methods for steps 8 and 9 and how to read each output
 │   ├── HIPPUNFOLD_GPU_SETUP.md  step-by-step Docker and GPU setup for HippUnfold (also as .html)
+│   ├── hippunfold_run_config.yml  the exact HippUnfold settings used for the paper (written by HippUnfold)
 │   ├── demographics.md          demographics of the starting sample
 │   └── project_plan.md          original project plan
 └── data/                        not on GitHub except the READMEs
@@ -174,7 +174,7 @@ The statistical methods are explained step by step, with the reasoning for each 
 | Platform | Any system that runs Python 3 (Windows, macOS or Linux). HippUnfold (step 3) was run with Docker Desktop on Windows; the GPU guide is written for Windows 10/11 |
 | Language | Python 3 (3.10 or newer) |
 | Packages | `pip install -r requirements.txt`: pandas, NumPy, SciPy, statsmodels, matplotlib, openpyxl (steps 1 and 5 to 9); nibabel and dicom2nifti (steps 2 and 6); jupyter (notebooks) |
-| Segmentation | HippUnfold v2.0 in Docker (image `khanlab/hippunfold`), step 3 only. A GPU is optional and makes it much faster: see [`docs/HIPPUNFOLD_GPU_SETUP.md`](docs/HIPPUNFOLD_GPU_SETUP.md) |
+| Segmentation | HippUnfold 2.0.0 in Docker (image `khanlab/hippunfold`), step 3 only, run with `--modality T1w` and the defaults: CITI168 template, multihist7 subfield atlas, 8k surface density. The full settings HippUnfold recorded for our runs are in [`docs/hippunfold_run_config.yml`](docs/hippunfold_run_config.yml). The `latest` image tag has since moved on (2.4.0 in November 2026), so pin a 2.0-series tag to repeat the paper exactly. A GPU is optional and makes it much faster: see [`docs/HIPPUNFOLD_GPU_SETUP.md`](docs/HIPPUNFOLD_GPU_SETUP.md) |
 | Fonts | Figures use Times New Roman. Where it is not installed (some Linux machines), the metric-compatible Liberation Serif is used |
 
 Steps 8 and 9 need only the six packages in the first row, so Option A works without Docker or a GPU.
@@ -212,7 +212,7 @@ The version submitted for grading is the commit linked in the paper's Data and C
 
 Commit [`af6c371`](https://github.com/Ssam232/BMEN-600/commit/af6c37157a11fd8b39656f4a82ec45c48ab0fca5) (full ID `af6c37157a11fd8b39656f4a82ec45c48ab0fca5`), the commit linked in the paper. This line was added in the next commit; the code, results and documentation are otherwise identical.
 
-Earlier work is kept in [`../Midterm Project`](../Midterm%20Project) (the midterm as submitted in October 2026) and in `code/archive/`.
+The midterm version is kept unchanged in [`../Midterm Project`](../Midterm%20Project).
 
 ## 11. AI-assisted work and author contributions
 

@@ -34,15 +34,11 @@ HIPPUNFOLD_BATCHES = {"AD": 10, "CN": 10, "MCI": 1}
 # (the layout made by the team's original preprocessing notebook). Change to your drive, e.g. Path("D:/BMEN_600/hippunfold/input")
 HIPPUNFOLD_INPUT_DIR = ROOT / "data" / "hippunfold_input"
 HIPPUNFOLD_RUNNER = "docker"                     # "docker" (Docker Desktop) or "local" (hippunfold command installed)
-HIPPUNFOLD_IMAGE = "khanlab/hippunfold:latest"   # Docker image
+HIPPUNFOLD_IMAGE = "khanlab/hippunfold:latest"   # Docker image; the paper used HippUnfold 2.0.0 (settings: docs/hippunfold_run_config.yml)
 HIPPUNFOLD_CORES = "all"
 # Intracranial volume: CSV with columns Subject,eTIV (or ID,eTIV); if absent, an ADNI UCSFFSX7*.csv table in
-# data/raw is used. code/archive/run_synthseg.py (not used) wrote this file from SynthSeg's "total intracranial" volume (mm^3).
+# data/raw is used. Not used for the paper: head size comes from 07_head_size_from_hippunfold.py.
 ETIV_FILE = RAW / "etiv.csv"
-# SynthSeg (FreeSurfer 7.4.1, Docker) for total intracranial volume - code/archive/run_synthseg.py (not used; head size comes from 07_head_size_from_hippunfold.py)
-SYNTHSEG_DIR = ROOT / "data" / "synthseg"        # work folder: input/, output/, volumes/, license.txt, log
-SYNTHSEG_IMAGE = "freesurfer/freesurfer:7.4.1"
-SYNTHSEG_THREADS = 8
 
 # ---- Matching rules (step 1) ----
 AGE_CALIPER = 3            # controls must be within +/- this many years
@@ -54,7 +50,7 @@ _ONE_CONTROL_FILE = RAW / "allow_one_control.txt"
 ALLOW_ONE_CONTROL = ([l.strip() for l in _ONE_CONTROL_FILE.read_text().splitlines() if l.strip()]
                      if _ONE_CONTROL_FILE.exists() else [])
 
-# ---- HippUnfold subfields (bigbrain atlas) ----
+# ---- HippUnfold subfields (multihist7 atlas, the HippUnfold v2 default used for the paper) ----
 # Default label numbers of the HippUnfold subfield map; overridden by the label table HippUnfold writes
 # next to the map (*_dseg.tsv) when present.
 HIPPUNFOLD_LABELS = {1: "Sub", 2: "CA1", 3: "CA2", 4: "CA3", 5: "CA4", 6: "DG", 7: "SRLM", 8: "Cyst"}

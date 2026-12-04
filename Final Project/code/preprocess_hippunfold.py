@@ -238,7 +238,7 @@ def etiv_source():
 def add_etiv(participants, source=None):
     """Add eTIV to volumes.csv.
 
-    source: CSV with Subject,eTIV or ID,eTIV (default config.ETIV_FILE, e.g. written by run_synthseg.py), or an ADNI UCSF FreeSurfer table
+    source: CSV with Subject,eTIV or ID,eTIV (default config.ETIV_FILE), or an ADNI UCSF FreeSurfer table
     (e.g. UCSFFSX7*.csv) with PTID/IMAGEUID/ST10CV columns - matched on the image ID of the scan used.
     """
     src = Path(source or etiv_source() or cfg.ETIV_FILE)

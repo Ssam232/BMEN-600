@@ -9,7 +9,7 @@ Each team member downloads the files from ADNI/IDA and places them here. All pat
 |---|---|
 | `ADNI_Participants.xlsx` | Final study sample (team): Image Data ID, Acq Date, Subject, ID (sub-001...), Group, Sex, Age |
 | `UPENNBIOMK_ROCHE_ELECSYS_06Oct2026.csv` | ADNI download: UPenn Roche Elecsys CSF biomarkers |
-| `etiv.csv` *or* an ADNI `UCSFFSX7*.csv` table | Intracranial volume: from `code/07_head_size_from_hippunfold.py` (used) or `code/archive/run_synthseg.py` (not used) (SynthSeg total intracranial volume, `Subject,ID,eTIV`, mm³), or an ADNI FreeSurfer table with `PTID, IMAGEUID, ST10CV` |
+| `etiv.csv` *or* an ADNI `UCSFFSX7*.csv` table | Optional, not used for the paper (head size comes from step 7, `data/derived/head_size_scaling.csv`): an intracranial volume file `Subject,ID,eTIV`, or an ADNI FreeSurfer table with `PTID, IMAGEUID, ST10CV`, read by step 6 |
 | `BMEN_AD_10_09_2026.csv`, `BMEN_MCI_10_09_2026.csv`, `BMEN_CN_10_09_2026.csv` | IDA Advanced Image Search exports (ADNI3, year-1, MPRAGE) - step 1 only |
 
 ## `data/hippunfold/` - HippUnfold outputs, one folder per batch
@@ -30,11 +30,6 @@ Copy each HippUnfold run's whole output folder into its batch folder. Step 6 sea
 | `data/dicom/` (`DICOM_DIR`) | `<Group>/<sub-XXX>/.../*.dcm` as downloaded (or already-converted `sub-XXX_*T1w.nii.gz`) |
 | `data/bids/` (`BIDS_DIR`) | HippUnfold input, created by step 2: `sub-XXX/anat/sub-XXX_T1w.nii.gz` |
 | `data/hippunfold_input/` (`HIPPUNFOLD_INPUT_DIR`) | HippUnfold input split into batches for `03_run_hippunfold.py`: `<Group>/<batch>/sub-XXX/anat/sub-XXX_T1w.nii.gz` |
-
-## `data/synthseg/` - SynthSeg work folder (`code/archive/run_synthseg.py`, not used in the final analysis)
-
-`input/` (copies of the T1s), `output/` (segmentations), `resampled/` (T1s on the segmentation grid, for QC),
-`volumes/` (SynthSeg volume tables), `license.txt` (your FreeSurfer licence), `synthseg_run.log`. Never committed.
 
 ## `data/derived/` - created by the scripts
 
