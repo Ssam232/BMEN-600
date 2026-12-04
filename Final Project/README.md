@@ -3,7 +3,7 @@
 **Paper:** *Tau Much, Too Late? CSF Biomarkers and Hippocampal Subfield Volumes from Healthy Aging to Alzheimer's Disease*
 **BMEN 600, Group 13:** Miaesha Khairul, Adithi Madireddy, Samad Ahmed, Moustafa Abbadi · Department of Biomedical Engineering, University of Calgary · December 4, 2026
 
-This folder holds everything used to produce the final paper. The midterm version is kept unchanged in [`../Midterm Project`](../Midterm%20Project).
+This folder holds everything used to produce the final paper.
 
 > **Just want to run it?** Go to [Steps to run the analysis](#5-steps-to-run-the-analysis). Option A reproduces every number, table and figure in the paper in about 3 minutes.
 
