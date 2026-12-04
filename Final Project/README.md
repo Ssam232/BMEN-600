@@ -210,7 +210,7 @@ Step 8 also writes supporting outputs that are not in the paper: figures 2 to 6 
 
 The version submitted for grading is the commit linked in the paper's Data and Code Availability section:
 
-The commit identifier of the graded version is given in the paper's Data and Code Availability section and is recorded here in the commit that follows it.
+Commit [`af6c371`](https://github.com/Ssam232/BMEN-600/commit/af6c37157a11fd8b39656f4a82ec45c48ab0fca5) (full ID `af6c37157a11fd8b39656f4a82ec45c48ab0fca5`), the commit linked in the paper. This line was added in the next commit; the code, results and documentation are otherwise identical.
 
 Earlier work is kept in [`../Midterm Project`](../Midterm%20Project) (the midterm as submitted in October 2026) and in `code/archive/`.
 
