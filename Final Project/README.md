@@ -208,9 +208,7 @@ Step 8 also writes supporting outputs that are not in the paper: figures 2 to 6 
 
 ## 10. Submitted version
 
-The version submitted for grading is the commit linked in the paper's Data and Code Availability section:
-
-Commit [`70d752d`](https://github.com/Ssam232/BMEN-600/commit/70d752d8f05794c9f4cc465c01e8b8d2e71535de) (full ID `70d752d8f05794c9f4cc465c01e8b8d2e71535de`), the commit linked in the paper. This line was added in the next commit; the code, results and documentation are otherwise identical.
+The version submitted for grading is the commit that the paper's Data and Code Availability section links to. That link opens this README at the submitted commit, so the commit identifier is in the link itself (`.../blob/<commit ID>/Final%20Project/README.md`) and is shown at the top of the page on GitHub. All later commits, if any, are listed under **Commits** on the repository page.
 
 The midterm version is kept unchanged in [`../Midterm Project`](../Midterm%20Project).
 
