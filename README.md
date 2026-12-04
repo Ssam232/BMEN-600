@@ -28,7 +28,3 @@ Full instructions, including how to rebuild everything from the ADNI downloads, 
 ## Data
 
 Data come from the Alzheimer's Disease Neuroimaging Initiative (ADNI3; <https://adni.loni.usc.edu>). The ADNI Data Use Agreement does not allow individual participant data to be shared, so **no ADNI data are in this repository**. The data are available to approved applicants through ADNI; see [How to access the data](Final%20Project/README.md#3-how-to-access-the-data).
-
-## Submitted version
-
-Commit [`af6c371`](https://github.com/Ssam232/BMEN-600/commit/af6c37157a11fd8b39656f4a82ec45c48ab0fca5) (full ID `af6c37157a11fd8b39656f4a82ec45c48ab0fca5`), the commit linked in the paper. This line was added in the next commit; the code, results and documentation are otherwise identical.
