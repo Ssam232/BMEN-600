@@ -1,7 +1,15 @@
 # Step 4 of 9: visual quality control of the HippUnfold segmentations
 
-This step is done by hand; there is no script. Its result is the `HippUnfold` and `Notes` columns
-(H and I) of the `Master_Key` sheet in `data/raw/ADNI_Participants.xlsx`, which steps 8 and 9 read.
+The inspection is done by hand. Record the result in `data/derived/qc.csv`, one row per individual:
+
+```text
+ID,HippUnfold,Notes
+sub-001,PP,
+sub-002,PF,Right F
+```
+
+Step 6b (`code/06b_build_master_key.py`) copies these into the `HippUnfold` and `Notes` columns (H and I)
+of the `Master_Key` sheet in `data/raw/ADNI_Participants.xlsx`, which steps 8 and 9 read.
 
 ## What was checked
 
@@ -16,8 +24,8 @@ paper, Appendix 1 (Fig. A1).
 
 | Column | Content |
 |---|---|
-| H `HippUnfold` | One letter per hemisphere, left then right: `P` = passed, `M` = marginal/uncertain, `F` = failed. `PP` = both passed; a single `F` = both failed. |
-| I `Notes` | Free-text note from the reviewer (for example "Right F", "Second opinion"). |
+| `HippUnfold` (column H) | One letter per hemisphere, left then right: `P` = passed, `M` = marginal/uncertain, `F` = failed. `PP` = both passed; a single `F` = both failed. |
+| `Notes` (column I) | Free-text note from the reviewer (for example "Right F", "Second opinion"). |
 
 ## How it is used (applied in code, so the rule is reproducible)
 

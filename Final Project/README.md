@@ -76,6 +76,7 @@ Final Project/
 │   ├── 04_quality_control.md    manual QC protocol (no code)
 │   ├── 05_extract_csf.py
 │   ├── 06_collect_volumes.py
+│   ├── 06b_build_master_key.py  fills the spreadsheet that steps 8 and 9 read
 │   ├── 07_head_size_from_hippunfold.py
 │   ├── 08_biomarker_subfield_analysis.py    primary analysis
 │   ├── 09_group_volume_comparison.py
@@ -140,18 +141,18 @@ Run the steps in order. Each script prints what it read and wrote. Paths are set
 
 | Step | Command | What it does | Needs | Writes |
 |---|---|---|---|---|
-| 1 | `python code/01_select_and_match.py` | Selects the ADNI3 year-1 MPRAGE scans, one per individual, and matches CN controls to each individual with AD by sex and age (±3 years). The team then fixed the final sample of 112 in `ADNI_Participants.xlsx` | the 3 IDA search CSVs and the CSF table in `data/raw/` | match lists in `data/derived/`, `results/01_cohort/` |
+| 1 | `python code/01_select_and_match.py` | Selects the ADNI3 year-1 MPRAGE scans, one per individual, and matches CN controls to each individual with AD by sex and age (±3 years). The team then fixed the final sample of 112 (one scan per individual, study IDs sub-001 to sub-112) as columns A-G of the `Master_Key` sheet in `data/raw/ADNI_Participants.xlsx`; every later step reads that list | the 3 IDA search CSVs and the CSF table in `data/raw/` | match lists in `data/derived/`, `results/01_cohort/` |
 | 2 | open `code/02_prepare_scans_for_hippunfold.ipynb` and run the cells in order | DICOM to NIfTI, renamed to study IDs, arranged in BIDS batches | DICOMs in `data/dicom/` | `data/bids/`, `data/hippunfold_input/` |
 | 3 | `python code/03_run_hippunfold.py --gpu` (leave out `--gpu` without an NVIDIA card) | Runs HippUnfold in Docker (T1w mode) on every batch: bias correction, registration to CITI168, 0.2 mm resampling, nnU-Net tissue segmentation, subfield labels. Finished batches are skipped | Docker; set-up guide in [`docs/HIPPUNFOLD_GPU_SETUP.md`](docs/HIPPUNFOLD_GPU_SETUP.md) | `data/hippunfold/<Group>/<batch>/` |
-| 4 | follow [`code/04_quality_control.md`](code/04_quality_control.md) | Each segmentation is inspected by eye and given one code per hemisphere (`PP` = both passed). The code then keeps only `PP` with no reviewer note | HippUnfold outputs | QC columns of `ADNI_Participants.xlsx` |
+| 4 | follow [`code/04_quality_control.md`](code/04_quality_control.md) | Each segmentation is inspected by eye and given one code per hemisphere (`PP` = both passed). The code then keeps only `PP` with no reviewer note | HippUnfold outputs | `data/derived/qc.csv` (ID, code, note) |
 | 5 | `python code/05_extract_csf.py` | Picks the CSF sample closest in time to the scan and drops haemolysed samples | CSF table | `data/derived/` |
 | 6 | `python code/06_collect_volumes.py` | Reads every HippUnfold label map, computes subfield volumes and merges them with demographics and CSF | steps 3 and 5 | `data/derived/analysis_dataset.csv`, `results/06_volumes/` |
 | 7 | `python code/07_head_size_from_hippunfold.py --logs data/hippunfold` | Head size = determinant of the 3 × 3 linear part of HippUnfold's final affine registration (NiftyReg reg_aladin) to CITI168; 1.00 = template size | HippUnfold logs | `data/derived/head_size_scaling.csv` |
-| | *(team step)* | Enter QC codes, CSF values and subfield volumes into the `Master_Key` sheet of `ADNI_Participants.xlsx` | steps 4 to 6 | `data/raw/ADNI_Participants.xlsx` |
+| 6b | `python code/06b_build_master_key.py` | Fills the `Master_Key` sheet that steps 8 and 9 read: QC code and note, CSF values, and the six volumes (mean of left and right; CA4 + DG = CA4 + DG labels; whole hippocampus = Sub + CA1 + CA2 + CA3 + CA4 + DG). Saves a backup first; `--check` compares with an existing sheet without changing it | steps 4 and 6 | `data/raw/ADNI_Participants.xlsx` |
 | 8 | `python code/08_biomarker_subfield_analysis.py` | Primary analysis (see [section 6](#6-analysis-code)) | spreadsheet, step 7 | `results/08_biomarker_analysis/` |
 | 9 | `python code/09_group_volume_comparison.py` | Volume comparison between groups | spreadsheet, step 7 | `results/09_volume_comparison/` |
 
-Scripts 03 and 05 to 09 accept `--help` to list their options. How each part of the code works is explained in [`docs/Documentation.md`](docs/Documentation.md).
+Scripts 03 and 05 to 09 (including 06b) accept `--help` to list their options. How each part of the code works is explained in [`docs/Documentation.md`](docs/Documentation.md).
 
 ## 6. Analysis code
 
@@ -160,7 +161,7 @@ Scripts 03 and 05 to 09 accept `--help` to list their options. How each part of 
 | Sample selection | `code/01_select_and_match.py` | One year-1 scan per individual; exact sex and age (±3 years) matching as an integer linear program |
 | Preprocessing | `code/02_prepare_scans_for_hippunfold.ipynb`, `code/03_run_hippunfold.py` | DICOM to NIfTI and BIDS; HippUnfold v2.0 segmentation |
 | Quality control | `code/04_quality_control.md` | Visual inspection, codes applied as exclusion rules in step 8 with every reason recorded |
-| Cleaning and feature extraction | `code/05_extract_csf.py`, `code/06_collect_volumes.py`, `code/07_head_size_from_hippunfold.py` | CSF sample selection; volumes from label maps; head size from the affine determinant |
+| Cleaning and feature extraction | `code/05_extract_csf.py`, `code/06_collect_volumes.py`, `code/06b_build_master_key.py`, `code/07_head_size_from_hippunfold.py` | CSF sample selection; volumes from label maps; one analysis row per individual in the spreadsheet; head size from the affine determinant |
 | **Main analysis** | **`code/08_biomarker_subfield_analysis.py`** | Kruskal-Wallis and chi-square group tests (Table 1); partial Spearman correlations adjusted for age, sex and head size (ranks residualised on the covariates, then correlated); 95% CIs by Fisher z with the Bonett-Wright standard error; biomarker-by-group interaction F-tests in pooled rank-based regression; pairwise Fisher z-tests; Benjamini-Hochberg FDR within each family (54 correlations, 18 interactions, 54 pairwise comparisons) |
 | Volume comparison | `code/09_group_volume_comparison.py` | OLS adjusted for age, sex and head size; adjusted means, pairwise differences, covariate-adjusted Cohen's d; Shapiro-Wilk and Levene checks; HC3 robust standard errors; FDR over 6 overall tests and 18 pairwise contrasts |
 | Tables and figures | steps 8 and 9 | Written automatically with every run (see [section 9](#9-expected-outputs)) |
