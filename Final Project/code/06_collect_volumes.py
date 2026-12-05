@@ -12,7 +12,7 @@ Inputs
   * HippUnfold outputs (collected automatically, see above) or an existing data/derived/volumes.csv:
     Subject, eTIV, <region>_L, <region>_R
     (regions = keys of config.SUBFIELDS and config.WHOLE)
-  * data/derived/qc.csv from step 4 (optional): ID, HippUnfold (QC code), Notes; QC_pass = PP with no note
+  * data/derived/qc.csv from step 4 (optional): Subject, QC_pass (1 = pass, 0 = fail, blank = not checked)
   * config.CSF_FILE (UPenn Roche Elecsys)
 
 CSF rules
@@ -190,11 +190,7 @@ def main(argv=None):
     df = subj.merge(vols, on="Subject", how="left").merge(csf, on="Subject", how="left")
 
     if a.qc.exists():
-        qc = pd.read_csv(a.qc, dtype=str)
-        if "QC_pass" not in qc and "HippUnfold" in qc:        # step 4 format: ID, HippUnfold, Notes
-            note = qc["Notes"].fillna("").str.strip() if "Notes" in qc else ""
-            qc["QC_pass"] = ((qc.HippUnfold.str.strip() == "PP") & (note == "")).astype(int)
-            qc = qc.merge(subj[["ID", "Subject"]], on="ID", how="left")
+        qc = pd.read_csv(a.qc)
         df = df.merge(qc[["Subject", "QC_pass"]].assign(QC_pass=lambda q: pd.to_numeric(q.QC_pass, errors="coerce")),
                       on="Subject", how="left")
     else:
@@ -223,7 +219,6 @@ def main(argv=None):
     rep.append("")
     (cfg.OUTPUTS / "06_volumes" / "merge_report.md").write_text("\n".join(rep))
     print("\n".join(rep))
-    print("Next: python code/06b_build_master_key.py")
 
 
 if __name__ == "__main__":

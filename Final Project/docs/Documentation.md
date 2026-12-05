@@ -170,7 +170,7 @@ The full run (5,000 resamples) takes about 2–3 minutes on a laptop.
 | Q | CA3 | CA3 |
 | R | CA4+DG | CA4 and dentate gyrus combined |
 
-Columns A-G hold the study sample; columns H-R (and the left/right blocks S-AD) are filled by `code/06b_build_master_key.py` from steps 4 and 6. Columns are read by position, so a renamed header cannot silently change what is analysed. The script prints the header it finds in each column so this can be checked.
+Columns are read by position, so a renamed header cannot silently change what is analysed. The script prints the header it finds in each column so this can be checked.
 
 ## Output files
 
